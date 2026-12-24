@@ -2,7 +2,15 @@
 FlaskRequest Source
 """
 
+from flask import request
+
 from stream2py import SourceReader
+
+
+class _BodyPart(bytes):
+    """Some bytes of a request body that know how many bytes of it came before them."""
+
+    offset: int
 
 
 class FlaskRequestReader(SourceReader):
@@ -14,16 +22,19 @@ class FlaskRequestReader(SourceReader):
     >>> from flaskstream2py.flask_request_reader import FlaskRequestReader
     >>> app = Flask(__name__)
 
-    >>> def toy_callback(b: bytes, n_bytes_to_show=10):
-    ...     print(f"Read {len(b)} bytes. First five {b[:n_bytes_to_show]}")
+    >>> def toy_callback(b: bytes, n_bytes_to_show=5):
+    ...     print(f"Read {len(b)} bytes. First {n_bytes_to_show}: {b[:n_bytes_to_show]}")
 
     >>> @app.route('/', methods=['POST'])
     ... def handle_stream():
-    ...     reader = FlaskRequestReader()
-    ...     with reader.open():
-    ...         while True:
-    ...             chk = reader.read()
+    ...     with FlaskRequestReader(chk_size=8) as reader:
+    ...         for chk in reader:
     ...             toy_callback(chk)
+    ...     return 'done'
+
+    >>> response = app.test_client().post('/', data=b'hello world')
+    Read 8 bytes. First 5: b'hello'
+    Read 3 bytes. First 5: b'rld'
 
     """
 
@@ -48,18 +59,18 @@ class FlaskRequestReader(SourceReader):
         return _info
 
     def key(self, data):
-        return data
+        """
+        Where the data starts in the request body, so that keys follow the order of arrival.
+
+        :param data: what `read` returned
+        :return: number of bytes of the body that came before
+        """
+        return data.offset
 
     def open(self):
-        try:
-            from flask import request
-
-            self._request = request
-            self._stream = request.stream
-        except:
-            raise ModuleNotFoundError(
-                "FlaskRequestReader requires flask to be installed"
-            )
+        self._request = request
+        self._stream = request.stream
+        self._n_bytes_read = 0
 
     def close(self):
         self._request = None
@@ -67,9 +78,17 @@ class FlaskRequestReader(SourceReader):
 
     def read(self):
         """Reads raw bytes if the request body is not finished yet.
-        Raises a StopIteration exception if the request has finished.
+
+        :return: bytes, or None if the request body has finished
         """
-        data = self._stream.read(self._chk_size)
-        if not len(data):
-            raise StopIteration()
+        data = _BodyPart(self._stream.read(self._chk_size))
+        if not data:
+            return None
+        data.offset = self._n_bytes_read
+        self._n_bytes_read += len(data)
         return data
+
+    def __iter__(self):
+        """Iterate over the parts of the request body, to its end."""
+        while (data := self.read()) is not None:
+            yield data
