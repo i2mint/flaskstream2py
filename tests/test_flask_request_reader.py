@@ -1,6 +1,7 @@
 """FlaskRequestReader inside a request made by Flask's test client: no server, no network."""
 
 import itertools
+import time
 
 import pytest
 from flask import Flask
@@ -9,6 +10,14 @@ from flaskstream2py import FlaskRequestReader
 
 BODY = b"zz-aa-mm"
 PARTS = [b"zz-", b"aa-", b"mm"]
+PATIENCE_S = 10  # for a loaded machine; nothing waits this long when all is well
+
+
+def wait_until(condition):
+    deadline = time.monotonic() + PATIENCE_S
+    while not condition():
+        assert time.monotonic() < deadline, "waited too long"
+        time.sleep(0.005)
 
 
 @pytest.fixture
@@ -42,15 +51,26 @@ def test_a_reader_opened_again_counts_from_the_start():
                 assert [reader.key(part) for part in reader] == [0, 3, 6]
 
 
-def test_a_buffer_gives_a_range_of_the_body(request_context):
-    from stream2py.stream_buffer import _SourceBuffer
-    import threading
-
-    with FlaskRequestReader(chk_size=3) as reader:
-        buffer = _SourceBuffer(reader.info, threading.Event(), key=reader.key)
-        for part in reader:
-            buffer.append(part)
+def test_a_buffer_gives_the_body_in_order(request_context):
+    with FlaskRequestReader(chk_size=3).stream_buffer(maxlen=10) as buffer:
+        wait_until(lambda: len(buffer.source_buffer) == len(PARTS))
+        assert buffer.mk_reader().range(0, 100) == PARTS
         assert buffer.mk_reader().range(3, 6) == PARTS[1:]
+
+
+def test_an_empty_body_has_no_parts():
+    with Flask(__name__).test_request_context("/", method="POST"):
+        with FlaskRequestReader() as reader:
+            assert reader.read() is None
+            assert list(itertools.islice(reader, 10)) == []
+
+
+def test_only_what_read_returned_has_a_key(request_context):
+    with FlaskRequestReader(chk_size=3) as reader:
+        part = reader.read()
+        for other in (part[1:], bytes(part), None):
+            with pytest.raises(TypeError, match="read"):
+                reader.key(other)
 
 
 def test_open_outside_a_request_says_so():

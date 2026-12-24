@@ -62,9 +62,12 @@ class FlaskRequestReader(SourceReader):
         """
         Where the data starts in the request body, so that keys follow the order of arrival.
 
-        :param data: what `read` returned
+        :param data: what `read` returned (a slice or a copy of it as plain bytes does not
+            know where it came from)
         :return: number of bytes of the body that came before
         """
+        if not isinstance(data, _BodyPart):
+            raise TypeError(f"Only what read() returned has a key, not {type(data)}")
         return data.offset
 
     def open(self):
@@ -79,7 +82,9 @@ class FlaskRequestReader(SourceReader):
     def read(self):
         """Reads raw bytes if the request body is not finished yet.
 
-        :return: bytes, or None if the request body has finished
+        :return: bytes, or None if the request body has finished. A `StreamBuffer` takes
+            None to mean "nothing yet", so it goes on until it is stopped: to read just
+            the body, iterate over the reader itself.
         """
         data = _BodyPart(self._stream.read(self._chk_size))
         if not data:
