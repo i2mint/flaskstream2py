@@ -27,4 +27,4 @@ def handle_stream():
 
 `reader.read()` gives one chunk at a time, and `None` once the body has ended. The reader must be opened in a request handler, where Flask's `request` is available.
 
-A `StreamBuffer` does not know that the body has ended: it gives all the chunks and then waits for more, until you stop it. In a request handler, iterate over the reader itself, as above.
+A `StreamBuffer` does not know that the body has ended: it gives the chunks and then waits for more, until you stop it. It keeps the last `maxlen` chunks only: when they come faster than you take them, the oldest are dropped. In a request handler, iterate over the reader itself, as above.
