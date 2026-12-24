@@ -7,6 +7,7 @@
     setColorMode(localStorage._theme||"auto");
   </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d88b86f9" />
     <link rel="stylesheet" type="text/css" href="../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link media="print" rel="stylesheet" type="text/css" href="../_static/print.css?v=20ff2c19" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -153,17 +154,21 @@ that the flask.request context is available.</p>
 </span><span data-line="3"><span class="gp">&gt;&gt;&gt; </span><span class="n">app</span> <span class="o">=</span> <span class="n">Flask</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
 </span></pre></div>
 </div>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">toy_callback</span><span class="p">(</span><span class="n">b</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="n">n_bytes_to_show</span><span class="o">=</span><span class="mi">10</span><span class="p">):</span>
-</span><span data-line="2"><span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Read </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="si">}</span><span class="s2"> bytes. First five </span><span class="si">{</span><span class="n">b</span><span class="p">[:</span><span class="n">n_bytes_to_show</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">toy_callback</span><span class="p">(</span><span class="n">b</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="n">n_bytes_to_show</span><span class="o">=</span><span class="mi">5</span><span class="p">):</span>
+</span><span data-line="2"><span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Read </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="si">}</span><span class="s2"> bytes. First </span><span class="si">{</span><span class="n">n_bytes_to_show</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">b</span><span class="p">[:</span><span class="n">n_bytes_to_show</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </span></pre></div>
 </div>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="gp">&gt;&gt;&gt; </span><span class="nd">@app</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s1">'/'</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s1">'POST'</span><span class="p">])</span>
 </span><span data-line="2"><span class="gp">... </span><span class="k">def</span><span class="w"> </span><span class="nf">handle_stream</span><span class="p">():</span>
-</span><span data-line="3"><span class="gp">... </span>    <span class="n">reader</span> <span class="o">=</span> <span class="n">FlaskRequestReader</span><span class="p">()</span>
-</span><span data-line="4"><span class="gp">... </span>    <span class="k">with</span> <span class="n">reader</span><span class="o">.</span><span class="n">open</span><span class="p">():</span>
-</span><span data-line="5"><span class="gp">... </span>        <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
-</span><span data-line="6"><span class="gp">... </span>            <span class="n">chk</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
-</span><span data-line="7"><span class="gp">... </span>            <span class="n">toy_callback</span><span class="p">(</span><span class="n">chk</span><span class="p">)</span>
+</span><span data-line="3"><span class="gp">... </span>    <span class="k">with</span> <span class="n">FlaskRequestReader</span><span class="p">(</span><span class="n">chk_size</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span> <span class="k">as</span> <span class="n">reader</span><span class="p">:</span>
+</span><span data-line="4"><span class="gp">... </span>        <span class="k">for</span> <span class="n">chk</span> <span class="ow">in</span> <span class="n">reader</span><span class="p">:</span>
+</span><span data-line="5"><span class="gp">... </span>            <span class="n">toy_callback</span><span class="p">(</span><span class="n">chk</span><span class="p">)</span>
+</span><span data-line="6"><span class="gp">... </span>    <span class="k">return</span> <span class="s1">'done'</span>
+</span></pre></div>
+</div>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="gp">&gt;&gt;&gt; </span><span class="n">response</span> <span class="o">=</span> <span class="n">app</span><span class="o">.</span><span class="n">test_client</span><span class="p">()</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="s1">'/'</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="sa">b</span><span class="s1">'hello world'</span><span class="p">)</span>
+</span><span data-line="2"><span class="go">Read 8 bytes. First 5: b'hello'</span>
+</span><span data-line="3"><span class="go">Read 3 bytes. First 5: b'rld'</span>
 </span></pre></div>
 </div>
 <dl class="py method">
@@ -176,7 +181,7 @@ loop.</p>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="flaskstream2py.flask_request_reader.FlaskRequestReader.info">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">info</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.14)"><span class="pre">dict</span></a></span><a class="headerlink" href="#flaskstream2py.flask_request_reader.FlaskRequestReader.info" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">info</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a></span><a class="headerlink" href="#flaskstream2py.flask_request_reader.FlaskRequestReader.info" title="Link to this definition">#</a></dt>
 <dd><p>Returns the __init__ arguments for the instance.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -188,13 +193,14 @@ loop.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="flaskstream2py.flask_request_reader.FlaskRequestReader.key">
 <span class="sig-name descname"><span class="pre">key</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/flaskstream2py/flask_request_reader.html#FlaskRequestReader.key"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#flaskstream2py.flask_request_reader.FlaskRequestReader.key" title="Link to this definition">#</a></dt>
-<dd><p>Converts data into a comparable value to sort by</p>
+<dd><p>Where the data starts in the request body, so that keys follow the order of arrival.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>data</strong> – the return value of the ‘read’ method</p>
+<dd class="field-odd"><p><strong>data</strong> – what <code class="code docutils literal notranslate"><span class="pre">read</span></code> returned (a slice or a copy of it as plain bytes does not
+know where it came from)</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>ComparableType</p>
+<dd class="field-even"><p>number of bytes of the body that came before</p>
 </dd>
 </dl>
 </dd></dl>
@@ -209,8 +215,14 @@ open. Will be called in StreamBuffer immediately before first read.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="flaskstream2py.flask_request_reader.FlaskRequestReader.read">
 <span class="sig-name descname"><span class="pre">read</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/flaskstream2py/flask_request_reader.html#FlaskRequestReader.read"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#flaskstream2py.flask_request_reader.FlaskRequestReader.read" title="Link to this definition">#</a></dt>
-<dd><p>Reads raw bytes if the request body is not finished yet.
-Raises a StopIteration exception if the request has finished.</p>
+<dd><p>Reads raw bytes if the request body is not finished yet.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bytes, or None if the request body has finished. A <code class="code docutils literal notranslate"><span class="pre">StreamBuffer</span></code> takes
+None to mean “nothing yet”, so it goes on until it is stopped: to read just
+the body, iterate over the reader itself.</p>
+</dd>
+</dl>
 </dd></dl>
 
 </dd></dl>
@@ -249,7 +261,7 @@ Raises a StopIteration exception if the request has finished.</p>
     </div>
   </div>
 </footer>
-      <script src="../_static/documentation_options.js?v=ca7ad2ea"></script>
+      <script src="../_static/documentation_options.js?v=22607128"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>

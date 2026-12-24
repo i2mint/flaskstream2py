@@ -5,17 +5,19 @@ orphan: true
 
 # About this build
 
-This documentation was built on **2026-09-22 14:35 UTC** from commit <a href="https://github.com/i2mint/flaskstream2py/commit/b2ed87d40f0b3dad2c871de4d065a5305e7a8a19"><code>b2ed87d</code></a> on branch <code>master</code>, for **flaskstream2py 0.1.7** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-24 10:11 UTC** from commit <a href="https://github.com/i2mint/flaskstream2py/commit/6257d007e5b6d176a194bc9ea3f22dee779a5f30"><code>6257d00</code></a> on branch <code>master</code>, for **flaskstream2py 0.1.8** (from <code>pyproject.toml</code>).
 
-:::{note}
-Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
+:::{warning}
+The documentation and the package may be misaligned:
+
+- The documented version (0.1.8) is behind the latest release on PyPI (0.1.9): `pip install flaskstream2py` gives newer code than these docs describe.
 :::
 
 ## Source
 
 | | |
 |---|---|
-| Commit | <a href="https://github.com/i2mint/flaskstream2py/commit/b2ed87d40f0b3dad2c871de4d065a5305e7a8a19"><code>b2ed87d40f0b3dad2c871de4d065a5305e7a8a19</code></a> |
+| Commit | <a href="https://github.com/i2mint/flaskstream2py/commit/6257d007e5b6d176a194bc9ea3f22dee779a5f30"><code>6257d007e5b6d176a194bc9ea3f22dee779a5f30</code></a> |
 | Branch | <code>master</code> |
 | Tags at this commit | none |
 | Working tree | clean |
@@ -26,18 +28,18 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 | | |
 |---|---|
 | Repository | <code>i2mint/flaskstream2py</code> |
-| Run | <a href="https://github.com/i2mint/flaskstream2py/actions/runs/35741119254">35741119254</a> |
+| Run | <a href="https://github.com/i2mint/flaskstream2py/actions/runs/51562726567">51562726567</a> |
 | Ref | <code>refs/heads/master</code> |
-| Event commit | <code>b2ed87d40f0b3dad2c871de4d065a5305e7a8a19</code> (in the history of the built commit) |
+| Event commit | <code>6257d007e5b6d176a194bc9ea3f22dee779a5f30</code> (in the history of the built commit) |
 
 ## Tools
 
 | | |
 |---|---|
-| epythet | 0.2.12 |
-| Sphinx | 9.1.0 |
+| epythet | 0.2.32 |
+| Sphinx | 9.1.1 |
 | docutils | 0.22.4 |
-| Python | 3.12.14 |
+| Python | 3.12.16 |
 
 ## Configuration as resolved
 
@@ -53,14 +55,14 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/flaskstream2py/0.1.7/">0.1.7</a>, the same as the documented version.
+Latest release: <a href="https://pypi.org/project/flaskstream2py/0.1.9/">0.1.9</a>, newer than the documented version (0.1.8).
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/i2mint/flaskstream2py && cd flaskstream2py
-git checkout b2ed87d40f0b3dad2c871de4d065a5305e7a8a19
-pip install "epythet==0.2.12"
+git checkout 6257d007e5b6d176a194bc9ea3f22dee779a5f30
+pip install "epythet==0.2.32"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 

@@ -7,6 +7,7 @@
     setColorMode(localStorage._theme||"auto");
   </script><link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d88b86f9" />
     <link rel="stylesheet" type="text/css" href="_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx_autodoc_typehints.css?v=057ac668" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
     <link media="print" rel="stylesheet" type="text/css" href="_static/print.css?v=20ff2c19" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -83,6 +84,7 @@ data-aria-dark="Switch to auto color mode">
     </button>
     <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
 <li><a class="reference internal" href="#purpose">Purpose</a></li>
+<li><a class="reference internal" href="#use">Use</a></li>
 </ul>
 </div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
   </aside>
@@ -117,13 +119,32 @@ data-aria-dark="Switch to auto color mode">
 <section id="purpose">
 <h2>Purpose<a class="headerlink" href="#purpose" title="Link to this heading">#</a></h2>
 <p>This WIP library is intended to provide tools for a server or controller receiving data streams from an edge device over HTTP. This will enable consumers written for a stream2py interface to read streaming data from networked devices.</p>
+</section>
+<section id="use">
+<h2>Use<a class="headerlink" href="#use" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">flask</span><span class="w"> </span><span class="kn">import</span> <span class="n">Flask</span>
+</span><span data-line="2"><span class="kn">from</span><span class="w"> </span><span class="nn">flaskstream2py</span><span class="w"> </span><span class="kn">import</span> <span class="n">FlaskRequestReader</span>
+</span><span data-line="3">
+</span><span data-line="4"><span class="n">app</span> <span class="o">=</span> <span class="n">Flask</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+</span><span data-line="5">
+</span><span data-line="6">
+</span><span data-line="7"><span class="nd">@app</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">"/"</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"POST"</span><span class="p">])</span>
+</span><span data-line="8"><span class="k">def</span><span class="w"> </span><span class="nf">handle_stream</span><span class="p">():</span>
+</span><span data-line="9">    <span class="k">with</span> <span class="n">FlaskRequestReader</span><span class="p">(</span><span class="n">chk_size</span><span class="o">=</span><span class="mi">2048</span><span class="p">)</span> <span class="k">as</span> <span class="n">reader</span><span class="p">:</span>
+</span><span data-line="10">        <span class="k">for</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="n">reader</span><span class="p">:</span>  <span class="c1"># bytes, to the end of the request body</span>
+</span><span data-line="11">            <span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">chunk</span><span class="p">))</span>
+</span><span data-line="12">    <span class="k">return</span> <span class="s2">"done"</span>
+</span></pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">reader.read()</span></code> gives one chunk at a time, and <code class="docutils literal notranslate"><span class="pre">None</span></code> once the body has ended. The reader must be opened in a request handler, where Flask’s <code class="docutils literal notranslate"><span class="pre">request</span></code> is available.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">StreamBuffer</span></code> does not know that the body has ended: it gives the chunks and then waits for more, until you stop it. It keeps the last <code class="docutils literal notranslate"><span class="pre">maxlen</span></code> chunks only: when they come faster than you take them, the oldest are dropped. In a request handler, iterate over the reader itself, as above.</p>
 <p class="epythet-aggregates">This documentation as a single file: <a href="flaskstream2py.md">flaskstream2py.md</a> (Markdown, for agents).</p>
 <div class="toctree-wrapper compound">
 </div>
 </section>
 </section>
 
-<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-09-22 14:35 UTC from <a href="https://github.com/i2mint/flaskstream2py/commit/b2ed87d40f0b3dad2c871de4d065a5305e7a8a19">b2ed87d</a> (master) · flaskstream2py 0.1.7 · <a href="about-this-build.html">about this build</a></p>
+<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-12-24 10:11 UTC from <a href="https://github.com/i2mint/flaskstream2py/commit/6257d007e5b6d176a194bc9ea3f22dee779a5f30">6257d00</a> (master) · flaskstream2py 0.1.8 · <a href="about-this-build.html">about this build</a></p>
         </article><button class="back-to-top" type="button">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
     <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
@@ -158,7 +179,7 @@ data-aria-dark="Switch to auto color mode">
     </div>
   </div>
 </footer>
-      <script src="_static/documentation_options.js?v=ca7ad2ea"></script>
+      <script src="_static/documentation_options.js?v=22607128"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>

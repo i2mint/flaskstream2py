@@ -22,18 +22,23 @@ that the flask.request context is available.
 ```
 
 ```pycon
->>> def toy_callback(b: bytes, n_bytes_to_show=10):
-...     print(f"Read {len(b)} bytes. First five {b[:n_bytes_to_show]}")
+>>> def toy_callback(b: bytes, n_bytes_to_show=5):
+...     print(f"Read {len(b)} bytes. First {n_bytes_to_show}: {b[:n_bytes_to_show]}")
 ```
 
 ```pycon
 >>> @app.route('/', methods=['POST'])
 ... def handle_stream():
-...     reader = FlaskRequestReader()
-...     with reader.open():
-...         while True:
-...             chk = reader.read()
+...     with FlaskRequestReader(chk_size=8) as reader:
+...         for chk in reader:
 ...             toy_callback(chk)
+...     return 'done'
+```
+
+```pycon
+>>> response = app.test_client().post('/', data=b'hello world')
+Read 8 bytes. First 5: b'hello'
+Read 3 bytes. First 5: b'rld'
 ```
 
 #### close()
@@ -51,12 +56,13 @@ Returns the \_\_init_\_ arguments for the instance.
 
 #### key(data)
 
-Converts data into a comparable value to sort by
+Where the data starts in the request body, so that keys follow the order of arrival.
 
 * **Parameters:**
-  **data** – the return value of the ‘read’ method
+  **data** – what `read` returned (a slice or a copy of it as plain bytes does not
+  know where it came from)
 * **Returns:**
-  ComparableType
+  number of bytes of the body that came before
 
 #### open()
 
@@ -66,4 +72,8 @@ open. Will be called in StreamBuffer immediately before first read.
 #### read()
 
 Reads raw bytes if the request body is not finished yet.
-Raises a StopIteration exception if the request has finished.
+
+* **Returns:**
+  bytes, or None if the request body has finished. A `StreamBuffer` takes
+  None to mean “nothing yet”, so it goes on until it is stopped: to read just
+  the body, iterate over the reader itself.

@@ -1,39 +1,39 @@
 {
   "schema_version": 1,
-  "built_at": "2026-09-22T14:35:13Z",
+  "built_at": "2026-12-24T10:11:53Z",
   "package": {
     "name": "flaskstream2py",
-    "version": "0.1.7",
+    "version": "0.1.8",
     "display_name": "flaskstream2py",
     "source": "pyproject.toml"
   },
   "git": {
     "available": true,
-    "commit": "b2ed87d40f0b3dad2c871de4d065a5305e7a8a19",
-    "short_commit": "b2ed87d",
+    "commit": "6257d007e5b6d176a194bc9ea3f22dee779a5f30",
+    "short_commit": "6257d00",
     "branch": "master",
     "tags": [],
     "dirty": false,
     "remote_url": "https://github.com/i2mint/flaskstream2py",
-    "commit_url": "https://github.com/i2mint/flaskstream2py/commit/b2ed87d40f0b3dad2c871de4d065a5305e7a8a19",
+    "commit_url": "https://github.com/i2mint/flaskstream2py/commit/6257d007e5b6d176a194bc9ea3f22dee779a5f30",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "i2mint/flaskstream2py",
-    "sha": "b2ed87d40f0b3dad2c871de4d065a5305e7a8a19",
+    "sha": "6257d007e5b6d176a194bc9ea3f22dee779a5f30",
     "sha_in_history": true,
     "ref": "refs/heads/master",
     "ref_name": "master",
-    "run_id": "35741119254",
-    "run_url": "https://github.com/i2mint/flaskstream2py/actions/runs/35741119254",
+    "run_id": "51562726567",
+    "run_url": "https://github.com/i2mint/flaskstream2py/actions/runs/51562726567",
     "server_url": "https://github.com"
   },
   "tools": {
-    "epythet": "0.2.12",
-    "sphinx": "9.1.0",
+    "epythet": "0.2.32",
+    "sphinx": "9.1.1",
     "docutils": "0.22.4",
-    "python": "3.12.14"
+    "python": "3.12.16"
   },
   "config": {
     "theme": "auto",
@@ -60,14 +60,16 @@
   },
   "pypi": {
     "checked": true,
-    "latest": "0.1.7",
-    "relation": "same",
+    "latest": "0.1.9",
+    "relation": "behind",
     "error": null
   },
-  "reproduce": "git clone https://github.com/i2mint/flaskstream2py && cd flaskstream2py\ngit checkout b2ed87d40f0b3dad2c871de4d065a5305e7a8a19\npip install \"epythet==0.2.12\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/i2mint/flaskstream2py && cd flaskstream2py\ngit checkout 6257d007e5b6d176a194bc9ea3f22dee779a5f30\npip install \"epythet==0.2.32\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
-    "aligned": true,
-    "notes": []
+    "aligned": false,
+    "notes": [
+      "The documented version (0.1.8) is behind the latest release on PyPI (0.1.9): `pip install flaskstream2py` gives newer code than these docs describe."
+    ]
   }
 }

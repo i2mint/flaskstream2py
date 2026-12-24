@@ -2,7 +2,6 @@
 
 > stream2py interface to flask
 
-
 ## Pages in this subsection
 
 - [flaskstream2py](flaskstream2py.html.md): Exports FlaskRequestReader

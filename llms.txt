@@ -2,14 +2,13 @@
 
 > stream2py interface to flask
 
-
 ## Pages
 
 - [flaskstream2py](index.html.md): stream2py interface for incoming HTTP requests with Flask.
-- [API reference](api.html.md): | &#96;flaskstream2py&#96;   | Exports FlaskRequestReader   |
+- [API reference](api.html.md): | flaskstream2py | Exports FlaskRequestReader |
 - [flaskstream2py](_autosummary/flaskstream2py.html.md): Exports FlaskRequestReader
 - [flaskstream2py.flask_request_reader](_autosummary/flaskstream2py.flask_request_reader.html.md): FlaskRequest Source
-- [About this build](about-this-build.html.md): This documentation was built on &#42;&#42;2026-09-22 14:35 UTC&#42;&#42; from commit &lt;a href="https://github.com/i2m...
+- [About this build](about-this-build.html.md): This documentation was built on 2026-12-24 10:11 UTC from commit 6257d00 on branch master, for flask...
 
 ## Optional
 
